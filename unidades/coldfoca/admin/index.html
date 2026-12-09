@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101c33">
+  <meta name="description" content="Cardápio e pedidos do Cold Foca GastroBar, nas Graças, Recife.">
+  <title>Cold Foca GastroBar · Demonstração</title>
+  <link rel="icon" href="/coldfoca-previa/assets/foca-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Bebas+Neue&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/coldfoca-previa/style.css">
+  <link rel="stylesheet" href="/coldfoca-previa/foca.css?v=2">
+  <script src="/coldfoca-previa/imgs-a.js?v=2"></script>
+  <script src="/coldfoca-previa/imgs-b.js?v=2"></script>
+  <script src="/coldfoca-previa/imgs.js?v=2"></script>
+  <script src="/coldfoca-previa/demo-api.js"></script>
+  <script type="module" src="/coldfoca-previa/app.js?v=2"></script>
+</head>
+<body class="foca">
+  <div class="k-progress" id="k-progress" aria-hidden="true"></div>
+  <div class="k-loader" id="k-loader" aria-hidden="true">
+    <div class="k-loader-box">
+      <img class="k-loader-logo" src="/coldfoca-previa/assets/foca-logo.png" alt="">
+      <div class="k-loader-name"><i>C</i><i>o</i><i>l</i><i>d</i><i>F</i><i>o</i><i>c</i><i>a</i></div>
+      <div class="k-loader-bar"><b></b></div>
+      <small>Gastrobar · Graças · Recife</small>
+    </div>
+  </div>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="top">
+    <a class="brand" href="/coldfoca-previa/" aria-label="Cold Foca GastroBar, início"><img src="/coldfoca-previa/assets/foca-logo.png" alt=""><span>Foca</span></a>
+    <nav aria-label="Principal"><a href="/coldfoca-previa/#cardapio">Cardápio</a><a href="/coldfoca-previa/unidades/foca/delivery/">Delivery</a><a href="/coldfoca-previa/unidades/foca/admin/">Área da equipe</a></nav>
+    <a class="button top-visit" href="#cardapio">Ver cardápio</a>
+    <button class="top-action" id="top-order" hidden>Meu pedido <span id="top-count">0</span></button>
+  </header>
+  <main id="conteudo"></main>
+  <footer>
+    <a class="brand" href="/coldfoca-previa/"><img src="/coldfoca-previa/assets/foca-logo.png" alt=""><span>Foca · Olinda</span></a>
+    <div class="row">
+      <a href="https://www.instagram.com/pizzariafoca/">Instagram</a>
+      <a href="https://wa.me/558141021860">WhatsApp</a>
+      <a href="https://instadelivery.com.br/focahamb%C3%BArgueria">InstaDelivery</a>
+    </div>
+  </footer>
+  <dialog id="modal"></dialog>
+  <div id="notice" role="status"></div>
+  <script>
+    (function () {
+      var loader = document.getElementById('k-loader');
+      var progress = document.getElementById('k-progress');
+      if (progress) {
+        var tick = function () {
+          var max = document.documentElement.scrollHeight - innerHeight;
+          progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, scrollY / max) : 0) + ')';
+        };
+        addEventListener('scroll', tick, { passive: true });
+        addEventListener('resize', tick);
+        tick();
+      }
+      if (loader) {
+        var t0 = Date.now();
+        var hide = function () {
+          if (!loader.parentNode) return;
+          loader.classList.add('done');
+          setTimeout(function () { loader.remove(); }, 650);
+        };
+        addEventListener('load', function () { setTimeout(hide, Math.max(0, 1150 - (Date.now() - t0))); });
+        setTimeout(hide, 4500);
+      }
+    })();
+  </script>
+</body>
+</html>
